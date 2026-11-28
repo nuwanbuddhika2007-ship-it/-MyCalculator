@@ -46,6 +46,18 @@ jobs:
           .venv/bin/pip install buildozer "cython==0.29.34"
 
       
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            autoconf \
+            automake \
+            libtool \
+            libltdl-dev \
+            libffi-dev \
+            pkg-config \
+            build-essential
+
       - name: Build Android APK
         shell: bash
         run: |
