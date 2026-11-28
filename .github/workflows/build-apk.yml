@@ -45,9 +45,13 @@ jobs:
           .venv/bin/pip install --upgrade pip setuptools wheel
           .venv/bin/pip install buildozer "cython==0.29.34"
 
+      
       - name: Build Android APK
+        shell: bash
         run: |
-          .venv/bin/buildozer -v android debug
+          source .venv/bin/activate
+          buildozer -v android debug
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
