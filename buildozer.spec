@@ -1,3 +1,4 @@
+
 [app]
 
 title = My Calculator
@@ -7,29 +8,30 @@ package.domain = org.mycalculator
 source.dir = .
 source.include_exts = py
 
-version = 1.1
+version = 1.2
 
-# Only the Python runtime and Kivy are required.
 requirements = python3,kivy
 
 orientation = portrait
 fullscreen = 0
 
-# Build only for modern 64-bit Android devices.
+# 64-bit Android only
 android.archs = arm64-v8a
+
+# Android settings
 android.minapi = 24
-android.api = 33
-android.ndk_api = 24
+android.api = 36
+android.ndk = 29
+
 android.accept_sdk_license = True
 
-# No permissions are needed by this calculator.
+# No permissions required
 android.permissions =
 
-# Keep the package lean: do not add unused assets, jars or dependencies.
-# Add an icon or other assets only if the app actually uses them.
+# Use updated Python-for-Android
+p4a.branch = develop
 
 [buildozer]
 
 log_level = 2
 warn_on_root = 1
-
